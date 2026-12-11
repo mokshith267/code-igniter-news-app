@@ -1,69 +1,49 @@
-# CodeIgniter 4 Application Starter
+# CodeIgniter 4 News App
 
-## What is CodeIgniter?
+A lightweight CodeIgniter 4 news archive application with SQLite3 storage, user authentication (`Login` / `Create Account`), and full news CRUD (`Create`, `View`, `Edit`, `Delete`).
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Features
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- **News Archive (`/`, `/news`)**: Lists published articles with `View article` links.
+- **Article View (`/news/<slug>`)**: Full article view with `Edit` and `Delete` actions for signed-in users.
+- **User Accounts (`/register`, `/login`, `/logout`)**: Account registration and session authentication with hashed passwords and CSRF protection.
+- **Database Migrations & Seeder**: Creates `news` and `users` tables in SQLite3 (`writable/news.db`) and seeds 6 sample articles plus a demo `admin` account (`admin` / `admin123`).
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Project Structure
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- `app/Controllers/` — `News.php`, `Auth.php`
+- `app/Models/` — `NewsModel.php`, `UserModel.php`
+- `app/Views/` — `templates/` (`header.php`, `footer.php`), `news/` (`index.php`, `view.php`, `create.php`, `edit.php`), `auth/` (`login.php`, `register.php`)
+- `app/Database/` — Migrations and `NewsSeeder.php`
+- `app/Config/` — `Routes.php`, `Database.php`, `App.php`, `Filters.php`
+- `public/css/style.css` — Page styles
+- `tests/feature/NewsTest.php` — PHPUnit feature tests
 
-## Installation & updates
+## Setup & Running Locally
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Requires **PHP 8.2+** (with `sqlite3`, `intl`, and `mbstring` extensions) and **Composer**.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+1. Install dependencies:
+   ```powershell
+   composer install
+   ```
+2. Create `.env` from `env` (or configure SQLite3):
+   ```powershell
+   copy env .env
+   ```
+3. Run database migrations and seed sample news:
+   ```powershell
+   composer migrate
+   composer seed
+   ```
+4. Start the local development server on `http://localhost:8085`:
+   ```powershell
+   .\serve.bat
+   # or: composer serve
+   ```
 
-## Setup
+## Running Tests
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
-
-## Important Change with index.php
-
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
-
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
-
-**Please** read the user guide for a better explanation of how CI4 works!
-
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```powershell
+composer test
+```
