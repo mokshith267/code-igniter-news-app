@@ -1,0 +1,3 @@
+@echo off
+echo Starting Daily Dispatch (CodeIgniter 4 News App) on http://localhost:8085 ...
+php -d extension=sqlite3 -S localhost:8085 -t public vendor\codeigniter4\framework\system\rewrite.php

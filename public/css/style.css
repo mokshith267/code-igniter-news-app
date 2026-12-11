@@ -1,0 +1,27 @@
+body {
+    margin: 8px;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.top-links {
+    margin: 0 0 14px;
+    font-size: 14px;
+}
+
+.main {
+    margin: 10px 0;
+}
+
+.footer-copy {
+    margin-top: 16px;
+}
+
+.msg-ok {
+    color: #065f46;
+}
+
+.msg-err {
+    color: #b91c1c;
+}
